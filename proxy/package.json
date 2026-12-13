@@ -1,0 +1,13 @@
+{
+  "name": "geckoscan-coingecko-proxy",
+  "version": "1.0.0",
+  "description": "Lightweight zero-dependency CoinGecko API proxy so no API key ships inside the Android APK.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/proxy.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
