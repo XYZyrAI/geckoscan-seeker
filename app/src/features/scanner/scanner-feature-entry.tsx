@@ -370,7 +370,11 @@ export function ScannerFeatureEntry() {
                   <Button
                     className="flex-1"
                     variant="outline"
-                    onPress={() => void Linking.openURL(`https://jup.ag/swap/SOL-${activeMint}`)}
+                    onPress={() =>
+                      void Linking.openURL(
+                        `https://longtail-microstructure-terminal.vercel.app/?inputMint=So11111111111111111111111111111111111111112&outputMint=${encodeURIComponent(activeMint)}&swap=1`,
+                      )
+                    }
                   >
                     <View className="flex-row items-center gap-1.5">
                       <Ionicons color={tintColor} name="swap-horizontal-outline" size={16} />
