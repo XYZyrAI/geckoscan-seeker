@@ -35,8 +35,10 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: zulu
-          java-version: 17
-      - uses: android-actions/setup-android@v3
+          java-version: 21
+      - name: Accept preinstalled Android SDK licenses
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
       - name: Install app dependencies
         working-directory: app
         run: npm ci
@@ -45,7 +47,11 @@ jobs:
         run: npx expo prebuild -p android --non-interactive
       - name: Build Android Release APK
         working-directory: app/android
-        run: ./gradlew assembleRelease
+        env:
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4096m
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
       - name: Upload GeckoScan Seeker APK
         uses: actions/upload-artifact@v4
         with:
